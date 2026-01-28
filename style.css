@@ -1,0 +1,143 @@
+html, body {
+  height: 100%;
+}
+
+body {
+  background: #121212;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100svh; /* better than 100vh on mobile */
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+
+.container {
+  background: #1e1e1e;
+  padding: 16px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+}
+
+
+.hidden {
+  display: none;
+}
+
+input,
+button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+button {
+  min-height: 48px;
+}
+
+
+button:hover {
+  background: #43a047;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+
+.category {
+  background: #2e2e2e;
+}
+
+.category.selected {
+  background: #4caf50;
+}
+
+.category.random {
+  grid-column: span 2;
+  background: #ff9800;
+}
+
+button {
+  min-height: 48px;
+}
+* {
+  touch-action: manipulation;
+}
+
+#timerDisplay {
+  font-size: 40px;
+  margin: 20px 0;
+}
+
+h1 {
+  font-size: clamp(20px, 5vw, 26px);
+}
+
+
+#timerDisplay {
+  font-size: clamp(32px, 10vw, 48px);
+}
+@media (max-width: 360px) {
+  .container {
+    padding: 14px;
+  }
+
+  button {
+    font-size: 15px;
+  }
+
+  .card-face {
+    padding: 10px;
+  }
+}
+@media (hover: hover) {
+  button:hover {
+    background: #43a047;
+  }
+}
+
+.card-container {
+  perspective: 1000px;
+  width: 100%;
+  margin: 20px auto;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: min(45vw, 160px);
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.card-inner.flipped {
+  transform: rotateY(180deg);
+  pointer-events: none;
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background: #2e2e2e;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}

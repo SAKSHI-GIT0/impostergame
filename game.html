@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Imposter Word Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PAGE 1: SETUP -->
+<div class="container" id="setupPage">
+  <h1>Game Setup</h1>
+
+  <label>Number of Players (3–15)</label>
+  <input type="number" id="playerCount" min="3" max="15" value="3">
+
+  <div id="playerNames"></div>
+
+  <label>Number of Imposters</label>
+  <input type="number" id="imposterCount" min="1" value="1">
+
+  <button id="goCategory">Next</button>
+</div>
+
+<!-- PAGE 2: CATEGORY -->
+<div class="container hidden" id="categoryPage">
+  <h1>Select Categories</h1>
+
+  <div class="category-grid">
+    <button class="category" data-cat="animals">Animals</button>
+<button class="category" data-cat="fruits">Fruits</button>
+<button class="category" data-cat="cities">City</button>
+<button class="category" data-cat="occupations">Occupation</button>
+<button class="category" data-cat="objects">Objects</button>
+<button class="category" data-cat="indianCelebrities">Celebrity</button>
+<button class="category random" data-cat="random">Random</button>
+
+  </div>
+
+  <button id="goReveal">Next</button>
+</div>
+
+<!-- PAGE 3: PLAYER REVEAL -->
+<!-- PAGE 3: PLAYER REVEAL -->
+<div class="container hidden" id="revealPage">
+  <h1 id="playerLabel"></h1>
+
+  <div class="card-container" id="revealCard">
+    <div class="card-inner">
+      <div class="card-face card-front">
+        <p>Tap to see your word</p>
+      </div>
+      <div class="card-face card-back">
+        <p id="cardText"></p>
+      </div>
+    </div>
+  </div>
+
+  <button id="continueBtn" class="hidden">Continue</button>
+</div>
+
+
+
+<!-- PAGE 4: TIMER -->
+<div class="container hidden" id="timerPage">
+  <h1>Game Started</h1>
+  <div id="timerDisplay">00:00</div>
+  <button id="stopTimer">Stop Timer</button>
+  <button id="revealImposter">Reveal Imposter</button>
+</div>
+
+<!-- PAGE 5: RESULT -->
+<div class="container hidden" id="resultPage">
+  <h1>Game Over</h1>
+  <p id="imposterText"></p>
+  <p id="wordText"></p>
+  <button id="playAgain">Play Again</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
